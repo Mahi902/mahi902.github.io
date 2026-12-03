@@ -1,307 +1,279 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohtadi Azad Mahi | Software Developer</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mahi | Software Developer</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#000;color:#e8e8e8;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,nav{position:relative;z-index:1}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,48px);font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;z-index:5}
+nav a{color:#aaa;text-decoration:none;margin-left:22px}nav a:hover,nav b{color:#fff}nav b{font-weight:600}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(16px,4vw,48px) 110px;position:relative}
+.lab{font:12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#888}
+h1{font-size:clamp(44px,10vw,132px);line-height:.95;margin:10px 0 18px;letter-spacing:-.04em;font-weight:800;text-shadow:0 0 30px #000}
+.sub{max-width:560px;color:#bbb;font-size:clamp(16px,2vw,20px);margin:0 0 26px;text-shadow:0 0 12px #000}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.cta{display:inline-block;padding:12px 22px;border:1px solid #fff;color:#000;background:#fff;text-decoration:none;font:13px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:.2s}
+.cta.o{background:#000;color:#fff}.cta:hover{background:#f22;border-color:#f22;color:#fff}
+#ui{position:absolute;left:0;right:0;bottom:calc(30px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+#ui button{background:#000;color:#999;border:1px solid #333;border-radius:20px;padding:6px 13px;font:12px var(--mono);cursor:pointer}
+#ui button.on{border-color:#fff;color:#fff}#ui button.on.red{border-color:#f33;color:#f33}
+.dots{height:40px;background:radial-gradient(#555 1px,transparent 1.6px) 0 0/10px 10px;opacity:.6}
+section{padding:90px clamp(16px,4vw,48px);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.84) 160px)}
+h2{font-size:clamp(30px,5vw,56px);letter-spacing:-.03em;margin:6px 0 40px;line-height:1.05}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#222;border:1px solid #222;margin-bottom:70px}
+.stats div{background:rgba(0,0,0,.85);padding:22px}.stats b{display:block;font-size:clamp(30px,4vw,48px);letter-spacing:-.03em}.stats span{font:12px var(--mono);color:#888;text-transform:uppercase;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.card{position:relative;background:rgba(0,0,0,.8);border:1px solid #262626;padding:26px 24px 22px;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.card:hover{border-color:#fff;transform:translateY(-4px)}
+.card i{font:12px var(--mono);color:#666;font-style:normal}.card h3{margin:8px 0 10px;font-size:24px;letter-spacing:-.02em}
+.card p{margin:0 0 16px;color:#aaa;font-size:15px;flex:1}
+.tg{display:flex;gap:6px;flex-wrap:wrap}.tg span{font:11px var(--mono);border:1px solid #333;color:#999;padding:2px 8px;border-radius:20px}
+.lk{margin-top:16px;color:#fff;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}.lk:hover{color:#f33}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px}
+.three h4{font-size:22px;margin:0 0 8px}.three p{color:#aaa;margin:0}
+.big{font-size:clamp(48px,12vw,160px);font-weight:800;letter-spacing:-.05em;line-height:1;color:#fff;text-decoration:none;display:inline-block}.big:hover{color:#f22}
+footer{padding:30px clamp(16px,4vw,48px);font:12px var(--mono);color:#666;background:#000}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s,border-color .25s}.rv.in{opacity:1;transform:none}
+@media(max-width:600px){nav a{margin-left:12px}.hero{padding-bottom:130px}}
+#c2{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(90,0,0,.5) 70%,rgba(15,0,0,.96) 100%)}
+#wh{position:fixed;z-index:6;pointer-events:none;opacity:0;font:800 clamp(22px,5.5vw,70px)/1 var(--mono);color:#f21;text-shadow:0 0 22px #f00,3px 0 #000;letter-spacing:-.02em;white-space:nowrap;transform:skewX(-6deg)}
+#reach{position:fixed;z-index:7;right:clamp(12px,3vw,32px);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#000;color:#f44;border:1px solid #f44;padding:12px 18px;font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;border-radius:2px;cursor:pointer;animation:pl 2.4s infinite}
+#reach:hover{background:#f22;color:#fff}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(255,40,40,.5)}50%{box-shadow:0 0 22px 2px rgba(255,40,40,.35)}}
+@keyframes gl{0%{transform:none}25%{transform:translate(-4px,1px);text-shadow:4px 0 #f00,-4px 0 #0ff}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,2px);text-shadow:-4px 0 #f00}}
+@keyframes shk{0%{transform:translate(0)}50%{transform:translate(1.5px,-1px)}}
+.haunt h1{animation:gl .4s steps(2) infinite}.haunt .card,.haunt nav{animation:shk .18s steps(2) infinite}
+.haunt .lab{color:#f33}
+.rv{opacity:1;transform:none;--p:0;-webkit-mask-image:radial-gradient(circle,#000 calc(var(--p)*6.6px),transparent calc(var(--p)*6.6px + .8px));mask-image:radial-gradient(circle,#000 calc(var(--p)*6.6px),transparent calc(var(--p)*6.6px + .8px));-webkit-mask-size:9px 9px;mask-size:9px 9px;transition:border-color .25s}
+.rv.full{-webkit-mask:none;mask:none}
+section{background:none}
+.card{background:rgba(0,0,0,.72)}.stats div{background:rgba(0,0,0,.7)}
+h2,.sub,.three p,.card p{text-shadow:0 0 14px #000,0 0 4px #000}
+@media(prefers-reduced-motion:reduce){.rv{-webkit-mask:none;mask:none}}
+#gate{position:fixed;inset:0;z-index:20;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#f33;font:13px var(--mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:opacity 1.6s;text-shadow:0 0 14px #f00}#gate.go{opacity:0;pointer-events:none}#gate small{color:#733;font-size:11px}body.lock{overflow:hidden}
+@keyframes crawl{to{-webkit-mask-position:9px 9px;mask-position:9px 9px}}.rv:not(.full){animation:crawl .5s steps(3) infinite}
+h1,h2,.big,.stats b,.card h3,.three h4{--dc:#fff;color:transparent!important;background:radial-gradient(circle,var(--dc) 1.4px,transparent 1.9px) 0 0/5px 5px;-webkit-background-clip:text;background-clip:text;text-shadow:none!important}
+.card h3,.three h4,.stats b{background-image:radial-gradient(circle,var(--dc) 1px,transparent 1.4px);background-size:3.6px 3.6px}
+.big:hover,.card:hover h3{--dc:#f33}
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle,transparent 1px,rgba(0,0,0,.35) 1.7px) 0 0/3px 3px}
+.card{border:2px dotted #666}.card:hover{border-color:#fff}
+.stats{border:2px dotted #666;background:none}.stats div{background:rgba(0,0,0,.7);border:1px dotted #444}
+.cta{border:2px dotted #fff}.tg span{border-style:dotted}
+section,footer{border-top:3px dotted #444}
+#wh{display:none!important}
+main{-webkit-mask-image:radial-gradient(circle at var(--x,50%) var(--y,30%),#000 calc(var(--r,150px)*.55),rgba(0,0,0,.28) calc(var(--r,150px)*2.8));mask-image:radial-gradient(circle at var(--x,50%) var(--y,30%),#000 calc(var(--r,150px)*.55),rgba(0,0,0,.28) calc(var(--r,150px)*2.8))}
+.card{background:rgba(0,0,0,.55)}
+.lks{display:flex;gap:20px;flex-wrap:wrap}
+#mo{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72)}#mo.on{display:flex}
+#mo .bx{width:min(100%,520px);max-height:92svh;overflow:auto;background:#000;border:2px dotted #fff;padding:26px;display:grid;gap:14px}
+#mo h3{margin:0;font-size:32px;letter-spacing:-.03em}#mo p{margin:0;color:#aaa;font-size:14px}
+#mo form{display:grid;gap:14px}#mo label{font:12px var(--mono);color:#888;letter-spacing:.1em;text-transform:uppercase;display:grid;gap:6px}
+#mo input,#mo textarea{background:#000;color:#fff;border:2px dotted #666;padding:10px;font:15px system-ui,sans-serif;border-radius:0}
+#mo input:focus,#mo textarea:focus{outline:none;border-color:#f33}#mo textarea{min-height:110px;resize:vertical}
+#mo .row{display:flex;gap:10px;flex-wrap:wrap}#mo button{cursor:pointer}
+::selection{background:#e11;color:#fff;-webkit-text-fill-color:#fff;text-shadow:none}
+::-moz-selection{background:#e11;color:#fff}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="vig"></div><canvas id="c2"></canvas><div id="wh"></div>
+<nav><b>Mahi902</b><div><a href="#work">Work</a><a href="#how">Approach</a><a href="#hello">Hello</a></div></nav>
+<main>
+<header class="hero">
+ <div class="lab">Software developer · Bangladesh</div>
+ <h1>Mohtadi<br>Azad Mahi</h1>
+ <p class="sub">I build full-stack tools that run entirely in your browser. No backend, no servers watching. The eye does that.</p>
+ <div class="btns"><a class="cta" href="#work">See the work</a><a class="cta o" href="https://github.com/Mahi902" target="_blank" rel="noopener">GitHub ↗</a></div>
+</header>
+<div class="dots"></div>
+<section id="work">
+ <div class="stats rv"><div><b>0</b><span>Backends</span></div><div><b>40+</b><span>Tools in Oryn</span></div><div><b>1</b><span>Developer</span></div><div><b>31</b><span>PDF formats</span></div></div>
+ <div class="lab rv">Selected work</div><h2 class="rv">Things I’ve built.</h2>
+ <div class="grid">
+<article class="card rv"><i>01</i><h3>Oryn</h3><p>Browser-based document editing suite: 40+ tools, zero backend, Google Drive integration. Includes the sceditor editor, a searchable PDF export pipeline, on-device sentence prediction, an add-on system, and a document scanner written from scratch in vanilla JS (Canny edges, homography, hand-rolled PDF writer). Private, free, and built for your phone.</p><div class="tg"><span>Vanilla JS</span><span>PDF</span><span>Offline AI</span><span>PWA</span></div><div class="lks"><a class="lk" href="https://mahi902.github.io/Oryn" target="_blank" rel="noopener">mahi902.github.io/Oryn ↗</a></div></article>
+<article class="card rv"><i>02</i><h3>BIVA</h3><p>A catalogue site for Minecraft Bedrock add-ons, with a card grid, filtering, routing and light and dark themes.</p><div class="tg"><span>Web</span><span>Routing</span></div><div class="lks"><a class="lk" href="https://mahi902.github.io/BIVA" target="_blank" rel="noopener">mahi902.github.io/BIVA ↗</a></div></article>
+<article class="card rv"><i>03</i><h3>Apex Dusk</h3><p>An open-world driving game in a single HTML file. Drive through the city, from Apex National Bank to police HQ.</p><div class="tg"><span>Game</span><span>Canvas</span><span>Single file</span></div><div class="lks"><a class="lk" href="https://mahi902.github.io/Apex-Dusk" target="_blank" rel="noopener">mahi902.github.io/Apex-Dusk ↗</a></div></article>
+<article class="card rv"><i>04</i><h3>Blockhaven</h3><p>A free-form apartment sandbox: drag out rooms, colour walls and floors, drop in furniture in 16 colours, then walk around, sit, sleep and talk. No quests. Built to hold thousands of assets and 50 players.</p><div class="tg"><span>Game</span><span>SVG</span><span>Multiplayer</span></div><div class="lks"><a class="lk" href="https://mahi902.github.io/Blockhaven" target="_blank" rel="noopener">mahi902.github.io/Blockhaven ↗</a></div></article>
+</div>
+</section>
+<section id="how">
+ <div class="lab rv">Approach</div><h2 class="rv">How I work.</h2>
+ <div class="three">
+  <div class="rv"><h4>Client-side only</h4><p>Your files stay on your device. Heavy lifting happens in the browser with WASM, canvas and plain JavaScript, so there is nothing to host, break or leak.</p></div>
+  <div class="rv"><h4>One design system</h4><p>Every tool follows TOOLSTRUCTER, so a new tool feels familiar on the first click and I can ship fast without rebuilding the basics.</p></div>
+  <div class="rv"><h4>Solo, end to end</h4><p>Design, code, deployment and the late-night bug hunts, all by one person. Fewer meetings, more shipping.</p></div>
+ </div>
+</section>
+<section id="hello">
+ <div class="lab rv">Contact</div>
+ <a class="big cta2 rv" id="hi" href="mailto:mohtadiazadmahi902@gmail.com">Say hi ↗</a>
+ <p class="rv" style="color:#aaa;max-width:480px">Currently building <b style="color:#fff">Oryn</b> and <b style="color:#fff">Blockhaven</b>. Find everything on GitHub at <b style="color:#fff">Mahi902</b>. Open an issue, star something, or just let the eye stare at you a little longer.</p>
+</section>
+</main>
+<footer>© 2026 Mohtadi Azad Mahi · Made of dots. Click anywhere to make it angry.</footer>
+<div id="mo" role="dialog" aria-modal="true" aria-label="Contact"><div class="bx"><h3>Say hi</h3>
+<p>Mohtadi Azad Mahi. Software developer in Bangladesh. Currently building Oryn and Blockhaven. Everything runs in your browser.</p>
+<p>GitHub: <a href="https://github.com/Mahi902" target="_blank" rel="noopener" style="color:#fff">Mahi902</a> · mohtadiazadmahi902@gmail.com</p>
+<form id="fm"><label>Your name<input id="fn" name="name" required autocomplete="name"></label><label>Your email<input name="email" type="email" required autocomplete="email"></label><label>Message<textarea name="msg" required></textarea></label>
+<div class="row"><button class="cta" type="submit">Contact</button><button class="cta o" type="button" id="xm">Close</button></div><p>Contact opens your email app with this message ready to send.</p></form></div></div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),cv2=document.getElementById('c2'),ctx2=cv2.getContext('2d'),vig=document.getElementById('vig'),wh=document.getElementById('wh'),rb=document.createElement('button');
+const WH=["I SEE YOU","NO BACKEND. NOWHERE TO RUN.","LOOK CLOSER","DON’T BLINK","ZERO SERVERS. ZERO ESCAPE.","MAHI BUILT ME","YOUR FILES ARE SAFE. YOU ARE NOT.","STAY"];
+let building=[],sc=0,lastScroll=0,T0=performance.now(),entered=true,fired={},sv=0,pulse=0,lsy=0,ng=null;
+let handsOn=false,hp=0,handsEnd=0,whAt=0,ac,hb,drone;
+let w,h;
+function rs(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);cv2.width=w*d;cv2.height=h*d;ctx2.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',rs);rs();
+const D={cut:0,tilt:0,hap:0,pup:.42,iris:1,open:1,brow:0,bt:0,red:0,low:1};
+const E={neutral:{},happy:{hap:1,brow:.2,pup:.5},angry:{red:1,cut:.5,tilt:.5,pup:.26,brow:-.3,bt:.7},
+ sad:{cut:.3,tilt:-.5,pup:.58,brow:.15,bt:-.7},surprised:{open:1.3,pup:.2,iris:.85,brow:.6},sleepy:{cut:.6,pup:.5,brow:-.1}};
+for(const k in E)E[k]=Object.assign({},D,E[k]);
+const cur=Object.assign({},D);
+let base='neutral',temp=null,until=0,mx=w/2,my=h/2,lx=mx,ly=my,lt=performance.now(),lastMove=lt,ix=0,iy=0,blinkAt=lt+2500,blinkT=-1,wx=0,wy=0,wanderAt=0,glanceAt=lt+7000;
+function sync(){}
+E.glare=Object.assign({},D,{cut:.5,tilt:.55,pup:.26,red:1,low:.62});
+function setTemp(k,ms){temp=k;until=performance.now()+ms;sync()}
+addEventListener('pointermove',e=>{const t=performance.now(),sp=Math.hypot(e.clientX-lx,e.clientY-ly)/Math.max(t-lt,1)*1000;
+ if(sp>3000&&temp!=='angry')setTemp('surprised',1100);
+ mx=lx=e.clientX;my=ly=e.clientY;lt=lastMove=t;if(temp==='sleepy'){temp=null;sync()}});
+addEventListener('pointerdown',e=>{if(handsOn||e.target.closest('a,button'))return;mx=e.clientX;my=e.clientY;lastMove=performance.now();setTemp('angry',2300)});
+const lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,sm=x=>{x=cl(x);return x*x*(3-2*x)};
+const hs=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
+function frame(t){
+ if(temp&&t>until){temp=null;sync()}
+ if(!temp&&t>glanceAt){setTemp('glare',2400);glanceAt=t+10000+Math.random()*9000}
+ const T=E[temp||base];for(const p in D)cur[p]=lerp(cur[p],T[p],.09);
+ sc=cl(scrollY/Math.max(1,document.documentElement.scrollHeight-h));building=[];
+ for(const el of rvs){let p;if(el.dataset.i!==undefined)p=cl((t-T0-300-el.dataset.i*450)/1800);else p=cl((h-el.getBoundingClientRect().top)/(h*.42));
+  if(p>=1){if(el._p!==1){el._p=1;el.classList.add('full')}}else{el._p=p;el.classList.remove('full');el.style.setProperty('--p',p);if(p>0)building.push(el)}}
+ if(building.length){cur.pup=lerp(cur.pup,.2,.25);if(t-lastScroll<500){const r=building[building.length-1].getBoundingClientRect();mx=r.left+r.width/2;my=r.top+r.height/2;lastMove=t}}
+ cur.red=Math.max(cur.red,sc*.5+(building.length?.3:0));
+ sv*=.92;pulse*=.9;if(entered){mn.style.setProperty('--x',mx+'px');mn.style.setProperty('--y',my+scrollY+'px');mn.style.setProperty('--r',(150-pulse*30)+'px');mn.style.transform=`translateY(${-pulse*2}px)`}cv.style.transform=`scale(${1+pulse*.03})`;if(ng)ng.gain.value=Math.min(.14,sv*.004);
+ if(sv>14)cur.red=1;
+ if(!entered)cur.open=0;
+ let bl=1;
+ if(t>blinkAt&&blinkT<0&&temp!=='glare')blinkT=t;
+ if(blinkT>=0){const p=(t-blinkT)/230;if(p>=1){blinkT=-1;blinkAt=t+1800+Math.random()*4200;if(Math.random()<.2)blinkAt=t+300}else bl=Math.abs(1-2*p)}
+ ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
+ const sp0=cl(scrollY/h,0,1);cv.style.opacity=(1-.1*sp0)*(hp>.3&&Math.random()<.04?.5:1);const W=Math.min(w*.48,h*1.15,640)*(1-.15*sp0),H=W*.42,S=Math.max(4,W/55),half=S/2,op=cur.open*bl,red=cur.red;
+ const ang=(temp||base)==='angry',sh=ang?(Math.random()-.5)*2.5:temp==='glare'?(Math.random()-.5)*1.8:(Math.random()-.5)*Math.min(8,sv*.3);
+ const cx0=w/2,cy0=h/2-10-sp0*h*.04,cx=cx0+(mx-cx0)*.025+sh,cy=cy0+(my-cy0)*.025+sh*.5;
+ const idle=t-lastMove>1500,gl=temp==='glare';
+ if(idle&&t>wanderAt){wx=Math.random()*2-1;wy=(Math.random()*2-1)*.8;wanderAt=t+600+Math.random()*1800}
+ const tx=gl?0:idle?wx*W*.42:cl((mx-cx0)/(w*.3),-1,1)*W*.4+Math.sin(t*.0013)*2,ty=gl?0:idle?wy*H*.4:cl((my-cy0)/(h*.3),-1,1)*H*.4+Math.sin(t*.0031)*1.5;
+ const sp=gl?.35:.17;ix=lerp(ix,tx,sp);iy=lerp(iy,ty,sp);
+ const IR=H*.8*cur.iris,PR=IR*cur.pup*(1+.05*Math.sin(t*.004)),icx=ix,icy=iy-H*.06;
+ const cutL=-H*(1-cur.cut);
+ const lidT=u=>{if(Math.abs(u)>=1)return 0;const s=Math.pow(1-u*u,.8)*(1-.12*u);return Math.max(-H*s*op,cutL+cur.tilt*H*u)};
+ const lidB=u=>{if(Math.abs(u)>=1)return 0;const s=Math.pow(1-u*u,1.1),b=H*.62*s*op*cur.low,hb=-H*.1+H*1.05*u*u;return lerp(b,Math.min(b,hb),cur.hap)};
+ const dot=(x,y,lum,c)=>{const r=half*1.04*Math.sqrt(lum);if(r<.45)return;const g=Math.round(255-215*cl(c));ctx.fillStyle=`rgb(255,${g},${g})`;ctx.beginPath();ctx.arc(x,y,r,0,6.3);ctx.fill()};
+ const rh=S*.866;let row=0;
+ for(let Y=cy-H*3.1;Y<cy+H*2.4;Y+=rh,row++){
+  const dy=Y-cy;
+  for(let X=cx-W*1.5+(row&1)*half;X<cx+W*1.5;X+=S){
+   const dx=X-cx,u=dx/W,t0=lidT(u),b0=lidB(u);
+   let lum=0,c=0;
+   const inside=Math.abs(u)<1&&dy>t0&&dy<b0;
+   if(inside){
+    const et=dy-t0,eb=b0-dy;
+    lum=.92*(1-.5*Math.pow(Math.abs(u),2.2));
+    lum*=.45+.55*sm(et/(H*.5));lum*=.7+.3*sm(eb/(H*.3));lum*=1-.55*sm((-u-.72)/.28);
+    c=red*.2;
+    if(Math.abs(u)>.3&&Math.abs(Math.sin(dx*.05+Math.sin(dy*.09+dx*.02)*3))<.06){lum*=1-.35*red;c=red}
+    const id=Math.hypot(dx-icx,dy-icy);
+    if(id<IR){
+     const a=Math.atan2(dy-icy,dx-icx),rr=id/IR,f=.5+.5*Math.sin(a*46+Math.sin(a*5)*2.5)*Math.sin(a*13+rr*6);
+     let l=.2+.38*f+.4*Math.exp(-Math.pow((rr-cur.pup*1.5)/.12,2));
+     l*=1-.85*sm((rr-.78)/.22);
+     l=lerp(.02,l,sm((id-PR)/(S*1.2)));
+     l*=.5+.5*sm(et/(H*.6));
+     lum=l;c=red*.85;
+    }
+    const d1=Math.hypot(dx-(icx-IR*.38),dy-(icy-IR*.42)),d2=Math.hypot(dx-(icx+IR*.32),dy-(icy+IR*.42));
+    if(id<IR*1.05){lum=lerp(lum,1,1-sm(d1/(IR*.2)));lum=Math.max(lum,.5*(1-sm(d2/(IR*.1))))}
+    if(et<S*.9)lum*=.25;
+   }else{
+    const fade=1-sm(Math.hypot(dx/(W*1.4),(dy+H*.5)/(H*3.1)));
+    const n=.7+.3*hs(Math.floor(X/S),Math.floor(Y/S));
+    const ds=t0-dy,db=dy-b0;
+    if(ds>0){lum=.2*n;if(ds>H*.42&&ds<H*.54)lum*=.2;else if(ds<=H*.42)lum*=1.2}
+    else lum=.17*n*(db>H*.4&&db<H*.5?.3:1);
+    lum*=fade;c=red*.3;
     
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   }
+   if(lum>.02)dot(X,Y,lum,c);
+  }
+ }
+ // lashes
+ for(let i=0;i<0;i++){
+  const u=-.88+i*(1.82/27),b=hs(i,1),len=H*(.4+.32*b)*(1-.3*Math.abs(u));
+  let x=cx+u*W,y=cy+lidT(u),a=lerp(Math.PI/2+u*.5,-Math.PI/2+u*.9,bl);
+  const n=Math.round(len/(S*.5));
+  for(let j=0;j<n;j++){x+=Math.cos(a)*S*.5;y+=Math.sin(a)*S*.5;a+=Math.sign(u)*.05*bl;dot(x,y,lerp(.9,.25,j/n),red*.5)}
+ }
+ if(false)for(let i=0;i<14;i++){
+  const u=-.8+i*(1.6/13),len=H*(.14+.12*hs(i,2));let x=cx+u*W,y=cy+lidB(u),a=Math.PI/2-u*.5;const n=Math.round(len/(S*.5));
+  for(let j=0;j<n;j++){x+=Math.cos(a)*S*.5;y+=Math.sin(a)*S*.5;dot(x,y,lerp(.5,.15,j/n),red*.5)}
+ }
+ if(handsOn&&t>handsEnd)setReach(false);
+ hp+=((handsOn?1:0)-hp)*(handsOn?.035:.07);if(!handsOn&&hp<.004)hp=0;
+ ctx2.clearRect(0,0,w,h);
+ {const ex=cx+icx,ey=cy+icy,bd=Math.hypot(mx-ex,my-ey),bn=Math.min(80,bd/12|0),ba=Math.atan2(my-ey,mx-ex);
+ for(let i=1;i<bn;i++){const u=(i/bn+t*.00025)%1,lat=(hs(i,t/140|0)-.5)*u*90,x=ex+Math.cos(ba)*u*bd-Math.sin(ba)*lat,y=ey+Math.sin(ba)*u*bd+Math.cos(ba)*lat;ctx2.fillStyle=`rgba(255,170,170,${.55*(1-u*.5)})`;ctx2.beginPath();ctx2.arc(x,y,2.2*(.4+u*.6),0,6.3);ctx2.fill()}
+ for(const el of building.slice(0,5)){const r=el.getBoundingClientRect();for(let i=0;i<12;i++){const u=(t*.0006+i/12+hs(i,el._k))%1,k=el._k,bx=lerp(ex,r.left+hs(i,k+3)*r.width,u),by=lerp(ey,r.top+hs(i,k+7)*r.height,u)-Math.sin(u*3.14)*30,g=40+u*60|0;ctx2.fillStyle=`rgba(255,${g},${g},${1-u*.6})`;ctx2.beginPath();ctx2.arc(bx,by,2.6-u*1.4,0,6.3);ctx2.fill()}}}vig.style.opacity=Math.max(hp*(.75+.25*Math.sin(t*.012)),sc*.4)+pulse*.2;document.body.classList.toggle('haunt',hp>.05);
+ if(false){whAt=t+1300+Math.random()*1700;wh.textContent=WH[Math.random()*WH.length|0];wh.style.left=(4+Math.random()*40)+'%';wh.style.top=(15+Math.random()*65)+'%';wh.style.opacity=1;setTimeout(()=>wh.style.opacity=0,300+Math.random()*450)}
+ if(red>.02){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,W*1.4);g.addColorStop(0,`rgba(255,20,20,${.1*red})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}
+ if(entered){
+  const mini=(x,y,s,o)=>{if(o<.03)return;const hh=s*.38*o,d=Math.max(3,s/9),ex=cl((mx-x)/w,-1,1)*s*.3,ey=cl((my-y)/h,-1,1)*hh*.4;
+   for(let X=-s;X<=s;X+=d){const u=X/s,lh=hh*Math.pow(1-u*u,.7);for(let Y=-lh;Y<=lh;Y+=d){const id=Math.hypot(X-ex,Y-ey),ir=hh*.85;if(id<ir*.38)continue;ctx.fillStyle=id<ir?'rgba(255,40,40,.95)':'rgba(255,225,225,.7)';ctx.beginPath();ctx.arc(x+X,y+Y,d*.4,0,6.3);ctx.fill()}}};
+  const vn=Math.floor(24+sc*150);ctx.fillStyle=`rgba(190,10,10,${.55+pulse*.4})`;
+  for(let i=0;i<8;i++){let a=i*.785+hs(i,5)*.5,x=cx+Math.cos(a)*W*1.02,y=cy+Math.sin(a)*H*1.1;
+   for(let k=0;k<vn;k++){a+=Math.sin(k*.17+i*3)*.14+(hs(k,i)-.5)*.1;x+=Math.cos(a)*13;y+=Math.sin(a)*13;if(x<-20||x>w+20||y<-20||y>h+20)break;ctx.beginPath();ctx.arc(x,y,Math.max(.7,3.2*(1-k/vn)),0,6.3);ctx.fill()}}
+  for(let i=0;i<14;i++){const x=w*hs(i,1),y=h*hs(i,2);if(Math.abs(x-cx)<W*1.1&&Math.abs(y-cy)<H*1.8)continue;
+   mini(x,y,(w<700?18:26)+hs(i,3)*(w<700?22:44),sm((sc*17-i)/2)*(((t*.001+i*7)%6)<.2?.1:1))}
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f3f4f6;
-        }
+document.querySelectorAll('.cta').forEach(a=>a.addEventListener('pointerenter',()=>setTemp('happy',1400)));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+let au=false;const startA=()=>{if(au)return;au=true;
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=38;g.gain.value=.07;o.connect(g);g.connect(ac.destination);o.start();
+ const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;bp.Q.value=1.5;ng=ac.createGain();ng.gain.value=0;ns.connect(bp);bp.connect(ng);ng.connect(ac.destination);ns.start();
+ (function b(){thump(.3+.5*sc);pulse=1;setTimeout(b,1150-650*sc)})()}catch(e){}};
+WH.push("IT BUILT THIS PAGE FOR YOU","EVERY DOT IS WATCHING","SCROLL. I KEEP BUILDING.","TURN AROUND","STILL HERE","CLOSER","IT HAS MANY EYES");
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,startA,{once:true}));
+const mn=document.querySelector('main');let pxm=innerWidth/2,pym=innerHeight/2;addEventListener('pointermove',e=>{pxm=e.clientX;pym=e.clientY});
+const rvs=[...document.querySelectorAll('.rv')];
+document.querySelectorAll('.hero .lab,.hero h1,.hero .sub,.hero .btns').forEach((el,i)=>{el.classList.add('rv');el.dataset.i=i;rvs.push(el)});
+rvs.forEach((el,i)=>el._k=i*5+1);addEventListener('scroll',()=>{lastScroll=performance.now();sv=Math.min(60,sv+Math.abs(scrollY-lsy));lsy=scrollY},{passive:true});
 
-        /* Custom Scrollbar for the form description */
-        textarea::-webkit-scrollbar {
-            width: 8px;
-        }
-        textarea::-webkit-scrollbar-track {
-            background: #f1f1f1; 
-        }
-        textarea::-webkit-scrollbar-thumb {
-            background: #888; 
-            border-radius: 4px;
-        }
-        textarea::-webkit-scrollbar-thumb:hover {
-            background: #555; 
-        }
+document.querySelectorAll('.big').forEach(a=>a.addEventListener('pointerenter',()=>setTemp('happy',1400)));
 
-        /* Typing Cursor Animation */
-        .cursor {
-            display: inline-block;
-            width: 2px;
-            background-color: #333;
-            animation: blink 1s infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        /* Smooth slide up transition */
-        #contact-form {
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        
-        /* Glass effect utilities */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-        }
-
-        .glass-button {
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .glass-button:hover {
-            transform: translateY(-2px);
-            background: #fff;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-            border-color: rgba(0,0,0,0.1);
-        }
-    </style>
-</head>
-<body class="min-h-screen relative overflow-x-hidden text-slate-800">
-
-    <!-- Background Image -->
-    <div class="fixed inset-0 z-0">
-        <img src="https://i.ibb.co/S4GjgpPP/Gemini-Generated-Image-cldc9lcldc9lcldc.png" 
-             alt="Background" 
-             class="w-full h-full object-cover object-center"
-             onerror="this.src='https://images.unsplash.com/photo-1497294815431-9365093b7331?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'">
-        <div class="absolute inset-0 bg-white/40 backdrop-blur-[2px]"></div>
-    </div>
-
-    <!-- Main Content Container -->
-    <main class="relative z-10 min-h-screen flex flex-col items-center justify-between py-12 px-4 max-w-md mx-auto">
-        
-        <!-- Profile Section -->
-        <div class="w-full flex flex-col items-center space-y-4 animate-fade-in-down">
-            <!-- Profile Picture -->
-            <div class="relative group">
-                <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full opacity-75 group-hover:opacity-100 transition duration-300 blur-sm"></div>
-                <img src="https://i.ibb.co/sdK4v5tk/175205225.png" 
-                     alt="Mohtadi Azad Mahi" 
-                     class="relative w-28 h-28 rounded-full border-4 border-white object-cover shadow-lg"
-                     onerror="this.src='https://ui-avatars.com/api/?name=Mohtadi+Azad+Mahi&background=random'">
-            </div>
-
-            <!-- Name & Typing Text -->
-            <div class="text-center">
-                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Mohtadi Azad Mahi</h1>
-                <div class="h-6 mt-1 flex items-center justify-center text-sm font-medium text-slate-700">
-                    <span id="typing-text"></span><span class="cursor h-4">&nbsp;</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Scrollable Content Area -->
-        <div class="w-full flex-1 flex flex-col items-center space-y-8 mt-8 w-full">
-            
-            <!-- Announcement Section -->
-            <div class="w-full text-center space-y-4">
-                <span class="inline-block px-3 py-1 text-xs font-bold tracking-wider text-blue-600 bg-blue-100 rounded-full uppercase">
-                    Project of the Year
-                </span>
-                
-                <!-- Modified Image: Smaller, Centered, No Shadow/Border -->
-                <a href="https://mahi902.github.io/DocuWritePro/" target="_blank" class="block group relative w-48 mx-auto overflow-hidden rounded-lg transition-transform hover:scale-[1.02] duration-300">
-                    <img src="https://i.ibb.co/53sM41V/unnamed.png" 
-                         alt="DocuWritePro" 
-                         class="w-full h-auto object-contain"
-                         onerror="this.parentElement.style.backgroundColor='#e2e8f0'; this.style.display='none'; this.parentElement.innerHTML+='<div class=\'h-32 flex items-center justify-center text-slate-500 text-xs\'>Image not found</div>'">
-                    
-                    <!-- Hover overlay for interactivity feedback -->
-                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                    </div>
-                </a>
-            </div>
-
-            <!-- Quick Links -->
-            <div class="w-full space-y-3">
-                <a href="https://github.com/Mahi902/" target="_blank" class="glass-button w-full flex items-center justify-between p-4 rounded-xl text-slate-800 hover:text-blue-600 group">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full group-hover:bg-blue-50 transition-colors">
-                            <i class="fab fa-github text-xl"></i>
-                        </div>
-                        <span class="font-medium">GitHub</span>
-                    </div>
-                    <i class="fas fa-arrow-right opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all text-sm text-slate-400"></i>
-                </a>
-
-                <a href="https://www.linkedin.com/in/mohtadi-azad-mahi-89256b277" target="_blank" class="glass-button w-full flex items-center justify-between p-4 rounded-xl text-slate-800 hover:text-blue-600 group">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full group-hover:bg-blue-50 transition-colors">
-                            <i class="fab fa-linkedin text-xl"></i>
-                        </div>
-                        <span class="font-medium">LinkedIn</span>
-                    </div>
-                    <i class="fas fa-arrow-right opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all text-sm text-slate-400"></i>
-                </a>
-
-                <a href="https://mahi902.github.io" target="_blank" class="glass-button w-full flex items-center justify-between p-4 rounded-xl text-slate-800 hover:text-blue-600 group">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full group-hover:bg-blue-50 transition-colors">
-                            <i class="fas fa-globe text-xl"></i>
-                        </div>
-                        <span class="font-medium">Official Website</span>
-                    </div>
-                    <i class="fas fa-arrow-right opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all text-sm text-slate-400"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Footer Contact Trigger -->
-        <div class="mt-12 mb-4">
-            <button onclick="toggleContactForm()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 tracking-widest uppercase transition-colors p-2">
-                Contact
-            </button>
-        </div>
-    </main>
-
-    <!-- Slide-up Contact Form Modal -->
-    <div id="contact-backdrop" onclick="toggleContactForm()" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-40 opacity-0 pointer-events-none transition-opacity duration-300"></div>
-    
-    <div id="contact-form" class="fixed bottom-0 left-0 right-0 z-50 transform translate-y-full flex justify-center pointer-events-none">
-        <div class="bg-white w-full max-w-md rounded-t-3xl shadow-2xl p-6 pb-8 pointer-events-auto relative">
-            
-            <!-- Drag Handle / Close indicator -->
-            <div class="w-full flex justify-center mb-6" onclick="toggleContactForm()">
-                <div class="w-12 h-1.5 bg-gray-300 rounded-full cursor-pointer hover:bg-gray-400 transition-colors"></div>
-            </div>
-
-            <div class="flex justify-between items-center mb-6">
-                <h2 class="text-xl font-bold text-slate-800">Get in Touch</h2>
-                <button onclick="toggleContactForm()" class="text-slate-400 hover:text-slate-600 transition-colors">
-                    <i class="fas fa-times text-xl"></i>
-                </button>
-            </div>
-
-            <form onsubmit="handleContact(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1" for="name">Name</label>
-                    <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:outline-none transition-colors text-sm" placeholder="Your Name">
-                </div>
-                
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1" for="subject">Subject</label>
-                    <input type="text" id="subject" required class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:outline-none transition-colors text-sm" placeholder="Reason for contact">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1" for="desc">Message</label>
-                    <textarea id="desc" rows="4" required class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:outline-none transition-colors text-sm resize-none" placeholder="How can I help you?"></textarea>
-                </div>
-
-                <button type="submit" class="w-full bg-slate-900 text-white font-semibold py-4 rounded-xl hover:bg-slate-800 active:scale-[0.98] transition-all duration-200 shadow-lg shadow-slate-900/20">
-                    Send Message
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Scripts -->
-    <script>
-        // --- Typing Effect Logic ---
-        const words = ["A Student", "Developer", "Innovator"];
-        const typingSpeed = 100; // ms per char
-        const deletingSpeed = 50; // ms per char
-        const pauseTime = 1000; // 1 second pause
-        
-        let wordIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        
-        const typeElement = document.getElementById("typing-text");
-
-        function type() {
-            const currentWord = words[wordIndex];
-            
-            if (isDeleting) {
-                typeElement.textContent = currentWord.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typeElement.textContent = currentWord.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let typeSpeed = isDeleting ? deletingSpeed : typingSpeed;
-
-            if (!isDeleting && charIndex === currentWord.length) {
-                // Finished typing word, wait before deleting
-                typeSpeed = pauseTime;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                // Finished deleting, switch to next word
-                isDeleting = false;
-                wordIndex = (wordIndex + 1) % words.length;
-                typeSpeed = 500; // Small pause before typing new word
-            }
-
-            setTimeout(type, typeSpeed);
-        }
-
-        // Start typing on load
-        document.addEventListener('DOMContentLoaded', type);
-
-
-        // --- Contact Form Logic ---
-        const contactForm = document.getElementById('contact-form');
-        const contactBackdrop = document.getElementById('contact-backdrop');
-        let isContactOpen = false;
-
-        function toggleContactForm() {
-            isContactOpen = !isContactOpen;
-            
-            if (isContactOpen) {
-                // Open
-                contactForm.classList.remove('translate-y-full');
-                contactForm.classList.add('translate-y-0');
-                
-                contactBackdrop.classList.remove('opacity-0', 'pointer-events-none');
-                contactBackdrop.classList.add('opacity-100', 'pointer-events-auto');
-            } else {
-                // Close
-                contactForm.classList.remove('translate-y-0');
-                contactForm.classList.add('translate-y-full');
-                
-                contactBackdrop.classList.remove('opacity-100', 'pointer-events-auto');
-                contactBackdrop.classList.add('opacity-0', 'pointer-events-none');
-            }
-        }
-
-        function handleContact(e) {
-            e.preventDefault();
-            
-            const name = document.getElementById('name').value;
-            const subject = document.getElementById('subject').value;
-            const desc = document.getElementById('desc').value;
-            
-            const email = "mohtadiazaadmahi902@gmail.com";
-            
-            // Construct mailto link
-            const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=Name: ${encodeURIComponent(name)}%0D%0A%0D%0A${encodeURIComponent(desc)}`;
-            
-            // Open default email client
-            window.location.href = mailtoLink;
-            
-            // Optional: Close form after slight delay
-            setTimeout(toggleContactForm, 1000);
-        }
-    </script>
-</body>
-</html>
+function setReach(on){handsOn=on;rb.textContent=on?'Make it stop':'Look closer';snd(on);
+ if(on){handsEnd=performance.now()+10000;setTemp('glare',10500);whAt=0;document.title='I see you';try{navigator.vibrate&&navigator.vibrate([90,70,90])}catch(e){}}
+ else document.title='Mahi | Software Developer'}
+rb.onclick=()=>setReach(!handsOn);
+function thump(v=1){if(!ac)return;[0,.2].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+d;o.frequency.setValueAtTime(70,n);o.frequency.exponentialRampToValueAtTime(34,n+.16);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime((i?.35:.6)*v,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+.2);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+.25)})}
+function snd(on){try{
+ if(on){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const n=ac.currentTime,g=ac.createGain(),f=ac.createBiquadFilter(),o1=ac.createOscillator(),o2=ac.createOscillator(),st=ac.createOscillator(),sg=ac.createGain();
+  g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(.28,n+1.6);g.connect(ac.destination);f.frequency.value=150;o1.frequency.value=41;o2.type='sawtooth';o2.frequency.value=55.4;o1.connect(g);o2.connect(f);f.connect(g);o1.start();o2.start();
+  st.type='sawtooth';st.frequency.setValueAtTime(1800,n);st.frequency.exponentialRampToValueAtTime(90,n+.4);sg.gain.setValueAtTime(.12,n);sg.gain.exponentialRampToValueAtTime(.0001,n+.45);st.connect(sg);sg.connect(ac.destination);st.start(n);st.stop(n+.5);
+  drone={o1,o2,g};thump();hb=setInterval(thump,950)}
+ else{clearInterval(hb);if(drone){const n=ac.currentTime;drone.g.gain.cancelScheduledValues(n);drone.g.gain.setValueAtTime(drone.g.gain.value,n);drone.g.gain.linearRampToValueAtTime(.0001,n+.7);drone.o1.stop(n+.8);drone.o2.stop(n+.8);drone=null}}
+}catch(e){}}
+const mo=document.getElementById('mo'),fm=document.getElementById('fm'),closeM=()=>mo.classList.remove('on');
+document.getElementById('hi').addEventListener('click',e=>{e.preventDefault();mo.classList.add('on');document.getElementById('fn').focus()});
+document.getElementById('xm').onclick=closeM;
+mo.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.target===mo)closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+fm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(fm),n=f.get('name'),m=f.get('email'),g=f.get('msg');
+ location.href='mailto:mohtadiazadmahi902@gmail.com?subject='+encodeURIComponent('Hi from '+n)+'&body='+encodeURIComponent(g+'\n\n'+n+' ('+m+')')});
+</script></body></html>
